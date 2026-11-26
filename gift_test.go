@@ -475,6 +475,8 @@ func TestDraw(t *testing.T) {
 		{ColorspaceSRGBToLinear()},
 		{Contrast(10)},
 		{Convolution([]float32{-1, -1, 0, -1, 1, 1, 0, 1, 1}, false, false, false, 0)},
+		{Deinterlace(EvenField)},
+		{Deinterlace(OddField)},
 		{Gamma(1.1)},
 		{GaussianBlur(3)},
 		{Grayscale()},
@@ -690,6 +692,8 @@ func BenchmarkFilter(b *testing.B) {
 			},
 			false, false, false, 0,
 		)},
+		{"Deinterlace Even", Deinterlace(EvenField)},
+		{"Deinterlace Odd", Deinterlace(OddField)},
 		{"Sobel", Sobel()},
 	}
 	for _, f := range filters {
