@@ -475,6 +475,7 @@ func TestDraw(t *testing.T) {
 		{ColorspaceSRGBToLinear()},
 		{Contrast(10)},
 		{Convolution([]float32{-1, -1, 0, -1, 1, 1, 0, 1, 1}, false, false, false, 0)},
+		{Deblock(8, 8, 0, 0, float32(1))},
 		{Gamma(1.1)},
 		{GaussianBlur(3)},
 		{Grayscale()},
@@ -661,6 +662,7 @@ func BenchmarkFilter(b *testing.B) {
 			},
 			false, false, false, 0,
 		)},
+		{"Deblock", Deblock(8, 8, 0, 0, float32(1))},
 		{"Sobel", Sobel()},
 	}
 	for _, f := range filters {
